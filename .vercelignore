@@ -1,0 +1,7 @@
+README.md
+**/*.CSV
+**/*.csv
+**/EVT.TXT
+**/TIME.TXT
+**/TRIP*/**
+**/*.zip

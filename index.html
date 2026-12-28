@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IFM · Trip Monitor</title>
+  <meta name="description" content="Review IFM trip recordings, inspect transport shocks and compare on-device impact grades.">
+  <link rel="icon" href="assets/mark.svg">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('ifm-theme') || 'light' } catch {}</script>
+  <script src="icons.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="road-model.js" defer></script>
+  <script src="roads.js" defer></script>
+  <script src="road-view.js" defer></script>
+  <script src="charts.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="shell bar">
+  <a href="#overview" class="brand"><img width="36" height="36" src="assets/mark.svg" alt="">IFM <span>Trip Monitor</span></a>
+  <nav aria-label="Main">
+    <a href="#overview"><i data-icon="layout-dashboard"></i>Overview</a>
+    <a href="#events"><i data-icon="list"></i>Event log</a>
+    <a href="#compare"><i data-icon="git-compare-arrows"></i>Compare</a>
+  </nav>
+  <div class="actions">
+    <button id="clock" class="bare" aria-label="Set logger clock" title="Set logger clock"><i data-icon="clock-3"></i></button>
+    <button id="theme" class="bare" aria-label="Switch theme"></button>
+    <button id="import" class="primary"><i data-icon="folder-open"></i>Import trip</button>
+  </div>
+</div></header>
+<main class="shell">
+  <div id="tripHead">
+    <div>
+      <div class="heading"><h1><button id="choose" aria-haspopup="dialog"><span id="name"></span><i data-icon="chevron-down"></i></button></h1><span id="demo">Demo data</span></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="actions">
+      <button id="limits"><i data-icon="sliders-horizontal"></i>Review limits</button>
+      <button id="export"><i data-icon="file-down"></i>Export report</button>
+    </div>
+  </div>
+  <div id="warnings"></div>
+  <section id="overview">
+    <div class="surface metrics" id="metrics"></div>
+    <div class="plots">
+      <section class="surface signal" id="signal">
+        <div class="title"><h2>Acceleration</h2>
+          <div class="actions">
+            <select id="mode" aria-label="Chart type">
+              <option value="shock">Impact peaks</option>
+              <option value="xyz">X, Y, Z axes</option>
+              <option value="total">Magnitude</option>
+              <option value="fft">Frequency (FFT)</option>
+            </select>
+            <button id="expand" class="square" title="Expand chart" aria-label="Expand chart"><i data-icon="maximize-2"></i></button>
+          </div>
+        </div>
+        <div id="chartLegend"></div>
+        <div class="plot"><canvas id="graph" aria-label="Interactive acceleration chart"></canvas>
+          <div id="cross" hidden></div><div id="tip" hidden></div><div id="chartMessage" hidden></div>
+        </div>
+        <div class="plotFoot">
+          <button id="zoomOut" title="Show whole trip"><i data-icon="rotate-ccw"></i>Reset</button>
+          <input id="pan" type="range" min="0" max="1000" value="0" aria-label="Pan through trip">
+          <div class="zoom"><button data-zoom="0" aria-pressed="true">Full trip</button><button data-zoom="60">1 min</button><button data-zoom="10">10 s</button><button data-zoom="2">2 s</button></div>
+        </div>
+      </section>
+      <section class="surface breakdown">
+        <div class="title"><h2>Impact breakdown</h2><button class="bare" id="about" aria-label="About impact grades"><i data-icon="info"></i></button></div>
+        <div class="toggle"><button id="measured">Measured</button><button id="ai">Edge AI</button></div>
+        <div id="donut"></div><div id="distribution"></div>
+        <button id="details" class="detailLink"></button>
+      </section>
+    </div>
+    <section class="surface" id="roadPanel" hidden aria-labelledby="roadHeading">
+      <div class="title">
+        <div class="heading"><h2 id="roadHeading">Road estimates</h2><button class="bare" id="roadAbout" aria-label="About road estimates"><i data-icon="info"></i></button></div>
+        <span id="roadOrigin"></span>
+      </div>
+      <div id="roadLegend"></div>
+      <div class="roadTrack">
+        <div id="roadRibbon"></div><i id="roadPointer"></i>
+        <input type="range" id="roadRange" min="0" step="1" aria-label="Explore road estimates by time">
+      </div>
+      <div class="roadTimes"><span>00:00:00</span><span id="roadEnd"></span></div>
+      <div class="roadReadout"><div id="roadDetail" aria-live="polite"></div>
+        <button id="roadChart"><i data-icon="scan-search"></i>View on chart</button>
+      </div>
+    </section>
+  </section>
+  <section class="surface" id="log">
+    <div class="title logTitle"><div class="heading"><h2 id="logTitle">Event log</h2><span id="count"></span></div>
+      <div class="actions"><select id="source" aria-label="Event source"><option value="ai">Package events</option><option value="legacy">Original detector</option></select>
+      <select id="filter" aria-label="Filter events"></select></div>
+    </div>
+    <div class="scroll"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+    <div id="pagination"></div>
+  </section>
+  <section id="comparison" hidden></section>
+  <section id="report" hidden></section>
+</main>
+<footer class="shell" id="footer"></footer>
+<dialog id="dialog"><div class="title"><h2 id="dialogTitle"></h2><button class="bare" id="dismiss" aria-label="Close"><i data-icon="x"></i></button></div>
+<div id="contents"></div></dialog>
+<input type="file" id="folder" multiple webkitdirectory hidden>
+<input type="file" id="files" multiple accept=".csv,.txt" hidden>
+<div id="live" role="status" hidden></div>
+<noscript>Enable JavaScript to read trip files in your browser.</noscript>
+</body>
+</html>
