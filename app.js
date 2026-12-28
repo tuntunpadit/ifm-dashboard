@@ -66,7 +66,7 @@ function head() {
     metric('Topples',trip.topples??'—','','box');
 
   $('assessment').onclick=inspect;
-  $('footer').innerHTML='<span>'+icon('cpu',16)+'IFM · STM32G0B1RE</span><span>For inspection planning only. Verify product condition separately.</span>';
+  $('footer').innerHTML='<span>'+icon('cpu',16)+'IFM · STM32G0B1RE.v2</span><span>For inspection planning only. Verify product condition separately.</span>';
 }
 
 function inspect() {
