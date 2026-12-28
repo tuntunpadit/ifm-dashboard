@@ -6,6 +6,10 @@
   <title>IFM · Trip Monitor</title>
   <meta name="description" content="Review IFM trip recordings, inspect transport shocks and compare on-device impact grades.">
   <link rel="icon" href="assets/mark.svg">
+  <meta name="theme-color" content="#08786f">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="assets/ifm-192.png">
+  <script src="install.js" defer></script>
 
   <link rel="stylesheet" href="styles.css">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('ifm-theme') || 'light' } catch {}</script>
@@ -103,6 +107,7 @@
   <section id="report" hidden></section>
 </main>
 <footer class="shell" id="footer"></footer>
+<button id="installApp" class="primary" hidden>Install IFM Trip Monitor</button>
 <dialog id="dialog"><div class="title"><h2 id="dialogTitle"></h2><button class="bare" id="dismiss" aria-label="Close"><i data-icon="x"></i></button></div>
 <div id="contents"></div></dialog>
 <input type="file" id="folder" multiple webkitdirectory hidden>

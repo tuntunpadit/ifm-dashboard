@@ -2,6 +2,12 @@
 
 Open index.html in a recent version of Chrome or Edge. The example on first load is generated demo data. The website reads files in the browser. No account or installation is needed. Reloading clears imported trips, manual date changes and review limits. Only the light or dark theme preference is saved.
 
+## Install from Chrome
+
+Open the hosted HTTPS dashboard in Chrome (localhost also works for testing). On Android, choose **⋮ → Add to Home screen → Install**. On desktop, use the install icon in the address bar. When Chrome offers installation, you can also use **Install IFM Trip Monitor** below the dashboard.
+
+Launch IFM from its icon for a standalone window. After the first online load finishes caching, the dashboard works offline. Imported trips still need to be reopened after a reload. Opening the HTML file directly does not support installation.
+
 ## Before starting a trip
 
 1. Use the clock button near Import trip to get a current time command. Paste it into the board's PuTTY session at 115200 baud and press Enter. Check the clock after a power loss. If using TIME.TXT instead, copy it to the card root before powering up. The clock starts at the saved download time.

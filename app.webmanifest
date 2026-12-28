@@ -1,0 +1,15 @@
+{
+  "name": "IFM Trip Monitor",
+  "short_name": "IFM",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#08786f",
+  "background_color": "#ffffff",
+  "icons": [
+    {"src": "assets/ifm-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "assets/ifm-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "assets/ifm-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
